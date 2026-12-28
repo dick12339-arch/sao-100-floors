@@ -19,6 +19,7 @@ export class Sound {
   at(p) { // 依世界座標算聲相與衰減
     if (!p || !this.ear) return [0, 1]; const dx = p.x - this.ear.x, dz = p.z - this.ear.z, d = Math.hypot(dx, dz); return [clamp((dx * Math.cos(this.ear.yaw) - dz * Math.sin(this.ear.yaw)) / Math.max(4, d) * -.8, -1, 1), 1 / (1 + d * d / 260)]; }
   play(n, p, v = 1) {
+    if (p && !Number.isFinite(p.x + p.z)) p = null; // 座標缺一個就不定位，聲音出錯不能讓任務停下來
     if (!this.ok || !this.vol.on || this.ac.state !== 'running') return; const ac = this.ac, t = ac.currentTime + .002, [, k0] = this.at(p), k = k0 * v, r = Math.random, pan = 0; if (k < .015) return; let B = this.sfx; if (p && this.ear && ac.createPanner) { const e = this.ear, dx = p.x - e.x, dz = p.z - e.z, d = Math.max(1.6, Math.hypot(dx, dz)), c = Math.cos(e.yaw), q = Math.sin(e.yaw), n = ac.createPanner(); n.panningModel = this.lite ? 'equalpower' : 'HRTF'; n.rolloffFactor = 0; const X = -(dx * c - dz * q) / d, Z = -(dx * q + dz * c) / d; n.positionX ? (n.positionX.value = X * 2, n.positionY.value = 0, n.positionZ.value = Z * 2) : n.setPosition(X * 2, 0, Z * 2); n.connect(this.sfx); B = n; } this.bus = B; // 以真實座標定位
     switch (n) {
       case 'soil': this.nz(t, .10, 520 + r() * 260, 240, .8, .20 * k); this.nz(t + .02, .06, 1900, 1100, 1.2, .04 * k); break;

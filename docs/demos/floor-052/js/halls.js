@@ -1,3 +1,4 @@
+import {assay} from './assay.js';
 // 室內三區：城底吊倉、雙斗糧廊、王房（大秤房）
 import * as THREE from 'three';
 import { Kit, mat4, heapGeo, sackGeo } from './build.js';
@@ -115,7 +116,7 @@ export function buildKing(W, low) {
   // 大秤面
   k.at(mat4(0, 15.8, -R + 3.4, .16), k => dialFace(k, 4.6)); H.nd = needleMesh(H.mats, 4.6); H.nd.position.set(0, 15.76, -R + 4.15); H.nd.rotation.order = 'XYZ'; H.g.add(H.nd); const dust = H.dust = new THREE.Mesh(new THREE.CircleGeometry(4.9, 28), new THREE.MeshBasicMaterial({ color: '#c9b083', transparent: true, opacity: 0, depthWrite: false })); dust.position.set(0, 15.7, -R + 4.8); dust.rotation.x = .16; dust.visible = false; H.g.add(dust);
   k.box('iron', 1.6, 6, 1.6, mat4(0, 29, 0), IR2); for (const s of [-1, 1]) { k.beam('iron', [s * 5, 31, 0], [0, 25.6, 0], .7, .9, IR2); k.add('iron', new THREE.RingGeometry(4.3, 4.6, 32).rotateX(-Math.PI / 2), mat4(s * 17, .03, 0), '#c0873f'); }
-  H.g.add(k.build(H.mats, { still: true })); const rig = H.rig = scaleRig(H.mats, { A: 17, H: 24.6, drop: 12.4, r: 4.1, dial: 0, post: false, swing: .34, fillL: .8, fillR: .8 }); H.g.add(rig.g); H.beam = new Beam({ L: 0, R: 1, cap: 1, k: 9, c: 3.4 }); H.hc = [H.col.circle(-17, 0, 3.7, 9), H.col.circle(17, 0, 3.7, 9)];
+  assay(H,k,low); H.g.add(k.build(H.mats, { still: true })); const rig = H.rig = scaleRig(H.mats, { A: 17, H: 24.6, drop: 12.4, r: 4.1, dial: 0, post: false, swing: .34, fillL: .8, fillR: .8 }); H.g.add(rig.g); H.beam = new Beam({ L: 0, R: 1, cap: 1, k: 9, c: 3.4 }); H.hc = [H.col.circle(-17, 0, 3.7, 9), H.col.circle(17, 0, 3.7, 9)];
   H.setN = n => { rig.set(n); H.nd.rotation.z = -clamp(n, -1.08, 1.08) * 1.15; H.hc[0].on = rig.bl.position.y - rig.drop - 5.5 < 2.2; H.hc[1].on = rig.br.position.y - rig.drop - 5.5 < 2.2; }; H.setN(1); H.light(-12, 8, 8, '#ffc98a', 70, 34); H.light(12, 8, 8, '#ffc98a', 70, 34); H.warm = H.lights;
   // 秤鏈：頷環 → 天花滑輪 → 重斗
   const cg = new THREE.TorusGeometry(.42, .15, 4, 8).scale(1, 1.75, 1), cm = new THREE.MeshStandardMaterial({ color: '#8f7a5c', metalness: .75, roughness: .45 }); H.chainM = new THREE.InstancedMesh(cg, cm, 64); H.chainM.frustumCulled = false; H.chainM.castShadow = true; H.g.add(H.chainM); return H;

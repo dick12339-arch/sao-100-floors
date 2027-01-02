@@ -19,6 +19,10 @@ export class Sound {
   play(n, p, v = 1) {
     if (!this.ok || !this.vol.on || this.ac.state !== 'running') return; const t = this.ac.currentTime + .002, [pan, k0] = this.at(p), k = k0 * v, r = Math.random; if (k < .015) return;
     switch (n) {
+      case 'gust': this.nz(t,2.8,480,130,.74,.29*k,'bandpass',pan);break;
+      case 'timber': this.nz(t,.47,440,118,3,.26*k,'bandpass',pan);this.nz(t+.28,.2,790,360,5,.1*k,'bandpass',pan);break;
+      case 'icegrain': this.nz(t,.7,3700,900,5,.17*k,'bandpass',pan);this.nz(t+.27,.47,650,100,3,.34*k,'bandpass',pan);break;
+      case 'rigging': for(let j=0;j<3;j++)this.nz(t+.16*j,.22,1350,260,1.5,.21*k,'bandpass',pan);break;
       case 'snow': this.nz(t, .11, 900 + r() * 500, 380, .8, .16 * k, 'bandpass', pan); this.nz(t + .03, .07, 2600, 1500, 1.2, .05 * k, 'bandpass', pan); break;
       case 'ice': this.nz(t, .05, 3200 + r() * 900, 1800, 1.5, .13 * k, 'bandpass', pan); this.tn(t, .06, 420 + r() * 80, 200, .07 * k, 'triangle', pan); break;
       case 'stone': this.nz(t, .055, 1500 + r() * 400, 700, 1.2, .15 * k, 'bandpass', pan); this.tn(t, .05, 190, 90, .08 * k, 'sine', pan); break;
